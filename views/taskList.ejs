@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+    <%- include('partials/navbar') %>
+
+        <div class="card">
+            <h2>Task List</h2>
+            <% if (tasks.length> 0) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <% if (user.role==='admin' ) { %>
+                                <th>User</th>
+                                <% } %>
+                                    <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% tasks.forEach(task=> { %>
+                            <tr>
+                                <td>
+                                    <%= task.title %>
+                                </td>
+                                <td>
+                                    <%= task.description %>
+                                </td>
+                                <td>
+                                    <%= task.status %>
+                                </td>
+                                <% if (user.role==='admin' ) { %>
+                                    <td>
+                                        <%= task.user ? task.user.username : 'Unknown' %>
+                                    </td>
+                                    <% } %>
+                                        <td>
+                                            <a href="/tasks/<%= task._id %>/edit" class="btn">Edit</a>
+                                            <form action="/tasks/<%= task._id %>/delete" method="POST"
+                                                style="display:inline;">
+                                                <button type="submit" class="btn btn-danger"
+                                                    onclick="return confirm('Are you sure?')">Delete</button>
+                                            </form>
+                                        </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+                <% } else { %>
+                    <p>No tasks found.</p>
+                    <% } %>
+        </div>
+
+        <%- include('partials/footer') %>

@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+    <%- include('partials/navbar') %>
+
+        <div class="card">
+            <h2>
+                <%= task ? 'Edit Task' : 'Add Task' %>
+            </h2>
+            <form action="/tasks<%= task ? '/' + task._id : '' %>" method="POST">
+                <label>Title</label>
+                <input type="text" name="title" value="<%= task ? task.title : '' %>" required>
+
+                <label>Description</label>
+                <textarea name="description"><%= task ? task.description : '' %></textarea>
+
+                <label>Status</label>
+                <select name="status">
+                    <option value="pending" <%=task && task.status==='pending' ? 'selected' : '' %>>Pending</option>
+                    <option value="completed" <%=task && task.status==='completed' ? 'selected' : '' %>>Completed
+                    </option>
+                </select>
+
+                <button type="submit" class="btn">
+                    <%= task ? 'Update Task' : 'Create Task' %>
+                </button>
+            </form>
+        </div>
+
+        <%- include('partials/footer') %>

@@ -1,0 +1,24 @@
+<header>
+    <div class="container">
+        <div id="branding">
+            <h1><span class="highlight">Task</span> Manager</h1>
+        </div>
+        <nav>
+            <ul>
+                <% if (typeof user !=='undefined' ) { %>
+                    <li><a href="/tasks?filter=mine">My Tasks</a></li>
+                    <% if (user.role==='admin' ) { %>
+                        <li><a href="/tasks">All User Tasks</a></li>
+                        <% } %>
+                            <li><a href="/tasks/new">Add Task</a></li>
+                            <li><a href="/logout">Logout</a></li>
+                            <li>Welcome, <%= user.username %> (<%= user.role %>)</li>
+                            <% } else { %>
+                                <li><a href="/login">Login</a></li>
+                                <li><a href="/register">Register</a></li>
+                                <% } %>
+            </ul>
+        </nav>
+    </div>
+</header>
+<div class="container">
